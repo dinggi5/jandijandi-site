@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>잔디잔디 — 웹에서 체험하기</title>
+    <meta name="description" content="매일 정한 습관을 해내면 달력 한 칸이 초록으로 채워지는 습관 트래커. 설치 없이 웹에서 체험해 보세요." />
+    <meta name="theme-color" content="#F7F7F7" />
+    <style id="expo-reset">
+      html, body { height: 100%; margin: 0; }
+      body { overflow: hidden; background: #F7F7F7; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* 넓은 화면에선 폰 크기 창 하나로 보여 준다. */
+      @media (min-width: 640px) and (min-height: 760px) {
+        body { background: #ECECEA; display: flex; align-items: center; justify-content: center; }
+        #root { flex: none; width: 402px; height: min(874px, calc(100vh - 64px)); border-radius: 48px; overflow: hidden;
+                background: #F7F7F7; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04); }
+      }
+      @media (prefers-color-scheme: dark) and (min-width: 640px) and (min-height: 760px) {
+        body { background: #0B0B0C; }
+        #root { background: #14130F; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
+      }
+    </style>
+  <link rel="icon" href="/jandijandi-site/demo/favicon.ico"/></head>
+  <body>
+    <noscript>잔디잔디 체험판은 자바스크립트를 켜야 열려요.</noscript>
+    <div id="root"></div>
+  <script src="/jandijandi-site/demo/_expo/static/js/web/index-5d0114750998f481751df263fd126196.js" defer></script>
+</body>
+</html>
