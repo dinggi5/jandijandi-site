@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>잔디잔디 — 함께 심기 초대</title>
+<meta name="description" content="잔디잔디 같이 심는 밭 초대 페이지. 초대 코드를 복사하거나 앱에서 바로 참여할 수 있어요.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6801269575">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dinggi5.github.io/jandijandi-site/join/">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.invite-box {
+  margin-top: 28px;
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.code-label { margin: 0; font-size: 13px; color: var(--text-3); }
+.code-value {
+  margin: 8px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  user-select: all;
+  -webkit-user-select: all;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.actions .btn { margin-top: 0; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.status { margin-top: 12px; font-size: 13.5px; color: var(--text-3); min-height: 22px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="head"><div class="wrap"><a href="../">잔디잔디</a> · <a href="../support/">도움말</a> · <a href="../privacy/">개인정보처리방침</a></div></div>
+
+<main>
+  <div class="wrap">
+    <p class="label">잔디잔디 · 함께 심는 밭</p>
+    <h1 id="heading">함께 심을까요?</h1>
+    <p class="lead" id="lead">
+      잔디잔디 앱에서 초대 코드를 입력하거나 바로 열어 함께 심을 수 있어요.
+    </p>
+
+    <section class="invite-box hidden" id="valid-box" aria-live="polite">
+      <p class="code-label">초대 코드</p>
+      <p class="code-value" id="code-text"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="copy-btn">초대 코드 복사</button>
+        <a class="btn" id="open-app-btn" href="#">앱에서 열기</a>
+      </div>
+      <p class="status" id="copy-status"></p>
+    </section>
+
+    <section class="invite-box hidden" id="invalid-box">
+      <p style="margin:0">초대 코드가 없거나 형식이 맞지 않아요. 친구에게 새 초대 링크를 요청해 주세요.</p>
+    </section>
+
+    <div class="actions" style="margin-top:24px">
+      <a class="btn" href="https://apps.apple.com/kr/app/id6801269575">App Store에서 받기</a>
+    </div>
+
+    <p class="fine" style="margin-top:20px">
+      이미 앱을 설치했다면 잔디잔디의 「설정 → 초대 코드로 들어가기」에서 복사한 코드를 붙여넣어도 바로 들어갈 수 있어요.
+    </p>
+    <p class="fine">
+      초대 링크는 발급 후 7일 동안 유효하며, 함께 심는 밭의 메모는 나에게만 보여요.
+    </p>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 김태운</span><a href="../support/">문의</a></div></footer>
+
+<script>
+(function () {
+  var CODE_RE = /^[A-Za-z0-9_-]{16}$/;
+  function extractCode() {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get('c');
+    if (q && CODE_RE.test(q)) return q;
+    var segs = window.location.pathname.split('/').filter(Boolean);
+    var last = segs.length ? segs[segs.length - 1] : '';
+    if (last && last !== 'join' && last !== 'index.html') {
+      try {
+        var dec = decodeURIComponent(last);
+        if (CODE_RE.test(dec)) return dec;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  var code = extractCode();
+  var validBox = document.getElementById('valid-box');
+  var invalidBox = document.getElementById('invalid-box');
+  var codeText = document.getElementById('code-text');
+  var copyBtn = document.getElementById('copy-btn');
+  var openAppBtn = document.getElementById('open-app-btn');
+  var copyStatus = document.getElementById('copy-status');
+
+  if (!code) {
+    document.getElementById('heading').textContent = '초대 링크를 확인해 주세요';
+    document.getElementById('lead').textContent = '링크에서 초대 코드를 찾지 못했어요.';
+    invalidBox.classList.remove('hidden');
+    return;
+  }
+
+  codeText.textContent = code;
+  openAppBtn.setAttribute('href', 'jandijandi://join?c=' + encodeURIComponent(code));
+  validBox.classList.remove('hidden');
+
+  copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () {
+        copyStatus.textContent = '초대 코드를 복사했어요. 잔디잔디에서 붙여넣어 주세요.';
+      }, function () {
+        copyStatus.textContent = '자동 복사에 실패했어요. 위의 코드를 길게 눌러 직접 복사해 주세요.';
+      });
+    } else {
+      copyStatus.textContent = '위의 코드를 길게 눌러 직접 복사해 주세요.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
