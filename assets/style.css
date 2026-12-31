@@ -1,4 +1,4 @@
-/* 잔디잔디 문서 페이지 — 앱과 같은 절제. 서체는 시스템(San Francisco / Apple SD Gothic), 장식 없음. */
+/* 잔디잔디 문서 페이지 — 앱과 같은 절제. 서체는 시스템, 장식 없음. */
 :root {
   color-scheme: light dark;
   --bg: #f7f7f7;
@@ -26,16 +26,33 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Pretendard", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
   line-height: 1.7;
-  word-break: keep-all;
   overflow-wrap: anywhere;
+}
+:lang(ko) body,
+html:lang(ko) body {
+  word-break: keep-all;
 }
 a { color: inherit; }
 .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
 .head { padding: 28px 0 0; font-size: 14px; color: var(--text-3); }
+.head .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 16px; flex-wrap: wrap; }
 .head a { text-decoration: none; }
 .head a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lang { display: inline-flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--text-3); }
+.lang a[aria-current="page"],
+.lang strong { color: var(--text); font-weight: 600; }
+.lang button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lang button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lang button[aria-pressed="true"] { color: var(--text); font-weight: 600; }
 main { padding: 8px 0 64px; }
 .label { margin: 32px 0 0; font-size: 13px; color: var(--text-3); letter-spacing: 0.02em; }
 h1 { margin: 6px 0 0; font-size: clamp(26px, 5vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }

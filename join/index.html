@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>잔디잔디 — 함께 심기 초대</title>
-<meta name="description" content="잔디잔디 함께 심는 밭 초대 페이지. 초대 코드를 복사하거나 앱에서 바로 참여할 수 있습니다.">
+<title>JandiJandi — Shared habit invite</title>
+<meta name="description" content="Invite page for a JandiJandi shared habit. Copy the invite code or open directly in the app.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6801269575">
@@ -40,18 +40,29 @@
 </head>
 <body>
 
-<div class="head"><div class="wrap"><a href="../">잔디잔디</a> · <a href="../support/">도움말</a> · <a href="../privacy/">개인정보처리방침</a></div></div>
+<div class="head">
+  <div class="wrap">
+    <div><a id="nav-home" href="../?lang=ko">잔디잔디</a> · <a id="nav-support" href="../support/?lang=ko">자주 묻는 질문</a> · <a id="nav-privacy" href="../privacy/?lang=ko">개인정보처리방침</a></div>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    </nav>
+  </div>
+</div>
 
 <main>
   <div class="wrap">
-    <p class="label">잔디잔디 · 함께 심는 밭</p>
+    <p class="label" id="label">잔디잔디 · 함께 심는 밭</p>
     <h1 id="heading">함께 심는 밭 초대</h1>
     <p class="lead" id="lead">
       잔디잔디 앱에서 초대 코드를 입력하거나 바로 열어 함께 심을 수 있습니다.
     </p>
 
     <section class="invite-box hidden" id="valid-box" aria-live="polite">
-      <p class="code-label">초대 코드</p>
+      <p class="code-label" id="code-label">초대 코드</p>
       <p class="code-value" id="code-text"></p>
       <div class="actions">
         <button type="button" class="btn btn-primary" id="copy-btn">초대 코드 복사</button>
@@ -61,26 +72,95 @@
     </section>
 
     <section class="invite-box hidden" id="invalid-box">
-      <p style="margin:0">초대 코드가 없거나 형식이 맞지 않습니다. 친구에게 새 초대 링크를 요청해 주십시오.</p>
+      <p id="invalid-msg" style="margin:0">초대 코드가 없거나 형식이 맞지 않습니다. 친구에게 새 초대 링크를 요청해 주십시오.</p>
     </section>
 
     <div class="actions" style="margin-top:24px">
-      <a class="btn" href="https://apps.apple.com/kr/app/id6801269575">App Store에서 받기</a>
+      <a class="btn" id="store-btn" href="https://apps.apple.com/app/id6801269575">App Store에서 받기</a>
     </div>
 
-    <p class="fine" style="margin-top:20px">
+    <p class="fine" id="hint-paste" style="margin-top:20px">
       이미 앱을 설치했다면 잔디잔디의 「설정 → 함께 심는 밭」에서 복사한 코드를 붙여넣어도 바로 들어갈 수 있습니다.
     </p>
-    <p class="fine">
+    <p class="fine" id="hint-expiry">
       초대 링크는 발급 후 7일 동안 유효하며, 함께 심는 밭의 메모는 본인에게만 보입니다.
     </p>
   </div>
 </main>
 
-<footer><div class="wrap"><span>© 2026 김태운</span><a href="../support/">문의</a></div></footer>
+<footer><div class="wrap"><span id="footer-copy">© 2026 김태운</span><a id="footer-contact" href="../support/?lang=ko">문의</a></div></footer>
 
 <script>
 (function () {
+  var COPY = {
+    ko: {
+      title: '잔디잔디 — 함께 심기 초대',
+      home: '잔디잔디', homeHref: '../?lang=ko',
+      support: '자주 묻는 질문', supportHref: '../support/?lang=ko',
+      privacy: '개인정보처리방침', privacyHref: '../privacy/?lang=ko',
+      label: '잔디잔디 · 함께 심는 밭',
+      heading: '함께 심는 밭 초대',
+      lead: '잔디잔디 앱에서 초대 코드를 입력하거나 바로 열어 함께 심을 수 있습니다.',
+      invalidHeading: '초대 링크를 확인해 주십시오',
+      invalidLead: '링크에서 초대 코드를 찾지 못했습니다.',
+      invalidMsg: '초대 코드가 없거나 형식이 맞지 않습니다. 친구에게 새 초대 링크를 요청해 주십시오.',
+      codeLabel: '초대 코드',
+      copyBtn: '초대 코드 복사',
+      openApp: '앱에서 열기',
+      copied: '초대 코드를 복사했습니다. 잔디잔디에서 붙여넣어 주십시오.',
+      copyFail: '자동 복사에 실패했습니다. 위의 코드를 길게 눌러 직접 복사해 주십시오.',
+      storeBtn: 'App Store에서 받기',
+      hintPaste: '이미 앱을 설치했다면 잔디잔디의 「설정 → 함께 심는 밭」에서 복사한 코드를 붙여넣어도 바로 들어갈 수 있습니다.',
+      hintExpiry: '초대 링크는 발급 후 7일 동안 유효하며, 함께 심는 밭의 메모는 본인에게만 보입니다.',
+      footerCopy: '© 2026 김태운',
+      contact: '문의'
+    },
+    en: {
+      title: 'JandiJandi — Shared habit invite',
+      home: 'JandiJandi', homeHref: '../en/',
+      support: 'FAQ', supportHref: '../en/support/',
+      privacy: 'Privacy Policy', privacyHref: '../en/privacy/',
+      label: 'JandiJandi · Shared habit',
+      heading: 'Shared habit invite',
+      lead: 'Open this invite in JandiJandi or copy the code to track this habit together.',
+      invalidHeading: 'Check the invite link',
+      invalidLead: 'No invite code was found in this link.',
+      invalidMsg: 'The invite code is missing or invalid. Ask your friend for a new invite link.',
+      codeLabel: 'Invite code',
+      copyBtn: 'Copy invite code',
+      openApp: 'Open in app',
+      copied: 'Invite code copied. Paste it in JandiJandi to join.',
+      copyFail: 'Could not copy automatically. Press and hold the code above to copy it manually.',
+      storeBtn: 'Get on App Store',
+      hintPaste: 'If JandiJandi is already installed, open Settings → Shared habit and paste the copied code.',
+      hintExpiry: 'Invite links expire 7 days after creation. Your notes in shared habits remain private to you.',
+      footerCopy: '© 2026 Taewoon Kim',
+      contact: 'Contact'
+    },
+    ja: {
+      title: 'JandiJandi — 共有の習慣への招待',
+      home: 'JandiJandi', homeHref: '../ja/',
+      support: 'よくある質問', supportHref: '../ja/support/',
+      privacy: 'プライバシーポリシー', privacyHref: '../ja/privacy/',
+      label: 'JandiJandi · 共有の習慣',
+      heading: '共有の習慣への招待',
+      lead: 'JandiJandiアプリで招待コードを入力するか、そのまま開いて一緒に続けられます。',
+      invalidHeading: '招待リンクを確認してください',
+      invalidLead: 'リンクから招待コードが見つかりませんでした。',
+      invalidMsg: '招待コードがないか、形式が正しくありません。友達に新しい招待リンクを依頼してください。',
+      codeLabel: '招待コード',
+      copyBtn: '招待コードをコピー',
+      openApp: 'アプリで開く',
+      copied: '招待コードをコピーしました。JandiJandiに貼り付けて参加してください。',
+      copyFail: '自動コピーに失敗しました。上のコードを長押しして手動でコピーしてください。',
+      storeBtn: 'App Storeで入手',
+      hintPaste: 'すでにアプリをインストールしている場合は、JandiJandiの「設定 → 共有の習慣」でコピーしたコードを貼り付けても参加できます。',
+      hintExpiry: '招待リンクは発行から7日間有効です。共有の習慣のメモは自分にだけ表示されます。',
+      footerCopy: '© 2026 Taewoon Kim',
+      contact: 'お問い合わせ'
+    }
+  };
+
   var CODE_RE = /^[A-Za-z0-9_-]{16}$/;
   function extractCode() {
     var params = new URLSearchParams(window.location.search);
@@ -97,34 +177,86 @@
     return null;
   }
 
+  function detectLang() {
+    var params = new URLSearchParams(window.location.search);
+    var forced = params.get('lang');
+    if (forced === 'ko' || forced === 'en' || forced === 'ja') return forced;
+    var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+    for (var i = 0; i < list.length; i++) {
+      var tag = String(list[i] || '').toLowerCase();
+      if (tag.indexOf('ko') === 0) return 'ko';
+      if (tag.indexOf('ja') === 0) return 'ja';
+      if (tag.indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  }
+
   var code = extractCode();
+  var currentLang = detectLang();
   var validBox = document.getElementById('valid-box');
   var invalidBox = document.getElementById('invalid-box');
   var codeText = document.getElementById('code-text');
   var copyBtn = document.getElementById('copy-btn');
   var openAppBtn = document.getElementById('open-app-btn');
   var copyStatus = document.getElementById('copy-status');
+  var langButtons = document.querySelectorAll('.lang button[data-lang]');
 
-  if (!code) {
-    document.getElementById('heading').textContent = '초대 링크를 확인해 주십시오';
-    document.getElementById('lead').textContent = '링크에서 초대 코드를 찾지 못했습니다.';
-    invalidBox.classList.remove('hidden');
-    return;
+  function renderLang(lang) {
+    currentLang = lang;
+    var t = COPY[lang] || COPY.en;
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    var navHome = document.getElementById('nav-home');
+    var navSupport = document.getElementById('nav-support');
+    var navPrivacy = document.getElementById('nav-privacy');
+    var footerContact = document.getElementById('footer-contact');
+    navHome.textContent = t.home; navHome.href = t.homeHref;
+    navSupport.textContent = t.support; navSupport.href = t.supportHref;
+    navPrivacy.textContent = t.privacy; navPrivacy.href = t.privacyHref;
+    footerContact.textContent = t.contact; footerContact.href = t.supportHref;
+    document.getElementById('label').textContent = t.label;
+    document.getElementById('heading').textContent = code ? t.heading : t.invalidHeading;
+    document.getElementById('lead').textContent = code ? t.lead : t.invalidLead;
+    document.getElementById('invalid-msg').textContent = t.invalidMsg;
+    document.getElementById('code-label').textContent = t.codeLabel;
+    copyBtn.textContent = t.copyBtn;
+    openAppBtn.textContent = t.openApp;
+    document.getElementById('store-btn').textContent = t.storeBtn;
+    document.getElementById('hint-paste').textContent = t.hintPaste;
+    document.getElementById('hint-expiry').textContent = t.hintExpiry;
+    document.getElementById('footer-copy').textContent = t.footerCopy;
+    copyStatus.textContent = '';
+    for (var i = 0; i < langButtons.length; i++) {
+      langButtons[i].setAttribute('aria-pressed', langButtons[i].getAttribute('data-lang') === lang ? 'true' : 'false');
+    }
   }
 
-  codeText.textContent = code;
-  openAppBtn.setAttribute('href', 'jandijandi://join?c=' + encodeURIComponent(code));
-  validBox.classList.remove('hidden');
+  for (var i = 0; i < langButtons.length; i++) {
+    langButtons[i].addEventListener('click', function () {
+      renderLang(this.getAttribute('data-lang'));
+    });
+  }
+
+  if (code) {
+    codeText.textContent = code;
+    openAppBtn.setAttribute('href', 'jandijandi://join?c=' + encodeURIComponent(code));
+    validBox.classList.remove('hidden');
+  } else {
+    invalidBox.classList.remove('hidden');
+  }
+
+  renderLang(currentLang);
 
   copyBtn.addEventListener('click', function () {
+    var t = COPY[currentLang] || COPY.en;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).then(function () {
-        copyStatus.textContent = '초대 코드를 복사했습니다. 잔디잔디에서 붙여넣어 주십시오.';
+        copyStatus.textContent = t.copied;
       }, function () {
-        copyStatus.textContent = '자동 복사에 실패했습니다. 위의 코드를 길게 눌러 직접 복사해 주십시오.';
+        copyStatus.textContent = t.copyFail;
       });
     } else {
-      copyStatus.textContent = '위의 코드를 길게 눌러 직접 복사해 주십시오.';
+      copyStatus.textContent = t.copyFail;
     }
   });
 })();
